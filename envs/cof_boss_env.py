@@ -12,20 +12,18 @@ from configs.boss_config import BossConfig
 
 class CoFBossEnv:
     """
-    Chain of Fate 보스 DRQN 학습용 간이 POMDP 환경.
+    Chain of Fate 보스 DRQN 학습용 간이 POMDP 환경 v1_roles.
 
-    이 환경은 실제 UE 전투를 그대로 복제하는 목적이 아니라,
-    보스 AI가 다음 구조를 먼저 학습할 수 있게 만든 시뮬레이터다.
+    v1_roles 핵심:
+    - Player 0 = Terra   : 탱커 / 근접 압박
+    - Player 1 = Gideon  : 원거리 / 광역 압박
+    - Player 2 = Kallari : 암살자 / 고기동
+    - 보스 action 11개는 유지
+    - observation은 44 -> 59로 확장
 
-    - 플레이어 3명
-    - 원형 맵
-    - 벨 3개
-    - 위협도 기반 타겟 선택
-    - 11개 행동
-    - 44차원 관측
-
-    Gymnasium 스타일에 맞춰 reset()은 (obs, info), step()은
-    (next_obs, reward, terminated, truncated, info)를 반환한다.
+    아직 실제 UE 스킬 전체를 재현하지 않는다.
+    이 버전의 목적은 플레이어 3명이 서로 다른 위협을 만들 때
+    DRQN 보스가 타겟팅과 거리 조절을 다르게 학습하는지 확인하는 것이다.
     """
 
     def __init__(self, cfg: BossConfig | None = None, seed: int | None = None):
@@ -49,6 +47,7 @@ class CoFBossEnv:
         self.players_hp = np.zeros(self.cfg.num_players, dtype=np.float32)
         self.players_alive = np.ones(self.cfg.num_players, dtype=np.bool_)
         self.players_threat = np.zeros(self.cfg.num_players, dtype=np.float32)
+        self.player_mobility_cds = np.zeros(self.cfg.num_players, dtype=np.int32)
         self.bell_pos = np.zeros((self.cfg.num_bells, 2), dtype=np.float32)
 
         self.cooldowns: Dict[str, int] = {}
@@ -81,9 +80,10 @@ class CoFBossEnv:
                 [math.cos(angle) * radius, math.sin(angle) * radius], dtype=np.float32
             )
 
-        self.players_hp = np.full(c.num_players, c.player_max_hp, dtype=np.float32)
+        self.players_hp = np.asarray(c.player_max_hps, dtype=np.float32).copy()
         self.players_alive = np.ones(c.num_players, dtype=np.bool_)
         self.players_threat = self.rng.uniform(0.15, 0.45, size=c.num_players).astype(np.float32)
+        self.player_mobility_cds = np.zeros(c.num_players, dtype=np.int32)
 
         self.bell_pos = np.zeros((c.num_bells, 2), dtype=np.float32)
         for i, deg in enumerate(c.bell_angles_deg):
@@ -193,11 +193,11 @@ class CoFBossEnv:
             mask[5] = False
         if dist > c.piercing_range:
             mask[6] = False
-        if dist > c.area_range:
+        if not self._any_player_in_range(c.area_range):
             mask[7] = False
         if not self._any_player_near_bell():
             mask[9] = False
-        if (not in_phase2) or dist > c.phase2_combo_range:
+        if (not in_phase2) or (not self._any_player_in_range(c.phase2_combo_range)):
             mask[10] = False
 
         # Always keep at least idle/movement valid.
@@ -286,10 +286,10 @@ class CoFBossEnv:
         if dist > attack_range:
             return 0.0
 
-        # 멀수록 명중률 하락. 플레이어 회피 확률 반영.
+        # 멀수록 명중률 하락. 플레이어별 회피 확률 반영.
         range_factor = 1.0 - min(1.0, dist / max(1.0, attack_range))
         hit_prob = c.base_hit_prob + 0.25 * range_factor + hit_bonus
-        hit_prob -= c.player_dodge_chance
+        hit_prob -= self._player_dodge_chance(target_idx)
         hit_prob = float(np.clip(hit_prob, c.min_hit_prob, c.max_hit_prob))
 
         if self.rng.random() <= hit_prob:
@@ -314,7 +314,7 @@ class CoFBossEnv:
 
             dist_factor = 1.0 - min(1.0, dist / max(1.0, attack_range))
             hit_prob = c.base_hit_prob + c.area_hit_bonus + hit_bonus + 0.18 * dist_factor
-            hit_prob -= c.player_dodge_chance * 0.50
+            hit_prob -= self._player_dodge_chance(i) * 0.50
             hit_prob = float(np.clip(hit_prob, c.min_hit_prob, c.max_hit_prob))
 
             if self.rng.random() <= hit_prob:
@@ -351,41 +351,143 @@ class CoFBossEnv:
             if not self.players_alive[i]:
                 continue
 
-            to_boss = self.boss_pos - self.players_pos[i]
-            dist = float(np.linalg.norm(to_boss))
-
-            # 플레이어는 기본적으로 보스에게 접근하되, 너무 가까우면 살짝 벌어진다.
-            if dist > c.player_attack_range * 0.82:
-                direction = self._safe_normalize(to_boss)
-                self.players_pos[i] += direction * c.player_move_speed * c.dt
-            elif dist < c.min_distance_to_player:
-                direction = -self._safe_normalize(to_boss)
-                self.players_pos[i] += direction * c.player_dodge_speed * 0.35 * c.dt
+            if i == 0:
+                self._update_terra(i)
+            elif i == 1:
+                self._update_gideon(i)
+            elif i == 2:
+                self._update_kallari(i)
             else:
-                # 원형으로 압박하는 움직임.
-                direction = self._safe_normalize(to_boss)
-                tangent = np.array([-direction[1], direction[0]], dtype=np.float32)
-                side = -1.0 if (i % 2 == 0) else 1.0
-                self.players_pos[i] += tangent * side * c.player_move_speed * 0.35 * c.dt
+                self._update_generic_player(i)
 
             self.players_pos[i] = self._clamp_point_to_circle(self.players_pos[i])
-
-            # 사거리 안에 있으면 확률적으로 보스 공격.
-            dist_after = self._distance_to_player(i)
-            if dist_after <= c.player_attack_range and self.rng.random() <= c.player_attack_chance:
-                # 가까울수록 피해가 조금 증가.
-                pressure = 1.0 - min(1.0, dist_after / max(1.0, c.player_attack_range))
-                dealt = c.player_attack_damage * (0.75 + pressure)
-                damage_to_boss += dealt
-                self.players_threat[i] += c.threat_damage_gain * dealt
-
-            if dist_after <= c.player_pressure_range:
-                self.players_threat[i] += c.threat_near_gain
+            damage_to_boss += self._try_player_attack(i)
+            self._apply_role_pressure(i)
 
         self.boss_hp = max(0.0, self.boss_hp - damage_to_boss)
 
         self.players_threat *= c.threat_decay
         self._clamp_threat()
+
+    def _update_terra(self, idx: int) -> None:
+        """Terra: 탱커/근접 브루저. 가까이 붙어 압박한다."""
+        c = self.cfg
+        dist = self._distance_to_player(idx)
+        pref_min = c.player_preferred_min_ranges[idx]
+        pref_max = c.player_preferred_max_ranges[idx]
+
+        if dist > pref_max:
+            if self._mobility_ready(idx) and self.rng.random() <= c.player_mobility_chances[idx]:
+                self._move_player_toward_boss(idx, c.player_mobility_distances[idx])
+                self.player_mobility_cds[idx] = c.player_mobility_cooldowns[idx]
+                self.players_threat[idx] += 0.18
+            else:
+                self._move_player_toward_boss(idx, c.player_move_speeds[idx])
+        elif dist < pref_min:
+            # Terra는 탱커라 크게 도망가지 않고 살짝만 거리 조절한다.
+            self._move_player_away_from_boss(idx, c.player_move_speeds[idx] * 0.25)
+        else:
+            self._orbit_boss(idx, c.player_move_speeds[idx] * 0.28, side=-1.0)
+
+    def _update_gideon(self, idx: int) -> None:
+        """Gideon: 원거리 딜러. 900~1400 근처를 유지하려고 한다."""
+        c = self.cfg
+        dist = self._distance_to_player(idx)
+        pref_min = c.player_preferred_min_ranges[idx]
+        pref_max = c.player_preferred_max_ranges[idx]
+
+        if dist < pref_min:
+            if self._mobility_ready(idx) and self.rng.random() <= c.player_mobility_chances[idx]:
+                # Gideon BackDash 추상화.
+                self._move_player_away_from_boss(idx, c.player_mobility_distances[idx])
+                self.player_mobility_cds[idx] = c.player_mobility_cooldowns[idx]
+                self.players_threat[idx] += 0.15
+            else:
+                self._move_player_away_from_boss(idx, c.player_move_speeds[idx])
+        elif dist > pref_max:
+            self._move_player_toward_boss(idx, c.player_move_speeds[idx] * 0.75)
+        else:
+            self._orbit_boss(idx, c.player_move_speeds[idx] * 0.45, side=1.0)
+
+    def _update_kallari(self, idx: int) -> None:
+        """Kallari: 암살자/고기동 딜러. 중거리 유지와 순간 접근/이탈을 섞는다."""
+        c = self.cfg
+        dist = self._distance_to_player(idx)
+        pref_min = c.player_preferred_min_ranges[idx]
+        pref_max = c.player_preferred_max_ranges[idx]
+
+        if dist > pref_max:
+            if self._mobility_ready(idx) and self.rng.random() <= c.player_mobility_chances[idx]:
+                # 장거리 Blink/접근을 단순화. v1에서는 피해 없는 접근기로만 처리한다.
+                self._move_player_toward_boss(idx, c.player_mobility_distances[idx])
+                self.player_mobility_cds[idx] = c.player_mobility_cooldowns[idx]
+                self.players_threat[idx] += 0.18
+            else:
+                self._move_player_toward_boss(idx, c.player_move_speeds[idx] * 1.10)
+        elif dist < pref_min:
+            if self._mobility_ready(idx) and self.rng.random() <= c.player_mobility_chances[idx]:
+                # Backflip 계열 추상화.
+                self._move_player_away_from_boss(idx, c.player_mobility_distances[idx] * 0.55)
+                self.player_mobility_cds[idx] = c.player_mobility_cooldowns[idx]
+                self.players_threat[idx] += 0.12
+            else:
+                self._move_player_away_from_boss(idx, c.player_move_speeds[idx] * 0.90)
+        else:
+            side = -1.0 if (self.step_count + idx) % 2 == 0 else 1.0
+            self._orbit_boss(idx, c.player_move_speeds[idx] * 0.70, side=side)
+
+    def _update_generic_player(self, idx: int) -> None:
+        c = self.cfg
+        dist = self._distance_to_player(idx)
+        if dist > c.player_attack_range * 0.82:
+            self._move_player_toward_boss(idx, c.player_move_speed)
+        elif dist < c.min_distance_to_player:
+            self._move_player_away_from_boss(idx, c.player_dodge_speed * 0.35)
+        else:
+            self._orbit_boss(idx, c.player_move_speed * 0.35, side=1.0)
+
+    def _try_player_attack(self, idx: int) -> float:
+        c = self.cfg
+        dist = self._distance_to_player(idx)
+        attack_range = c.player_attack_ranges[idx]
+        attack_chance = c.player_attack_chances[idx]
+        base_damage = c.player_attack_damages[idx]
+
+        if dist > attack_range:
+            return 0.0
+
+        if self.rng.random() > attack_chance:
+            return 0.0
+
+        # 역할별 피해 스케일.
+        if idx == 0:  # Terra: 가까울수록 강함.
+            pressure = 1.0 - min(1.0, dist / max(1.0, attack_range))
+            dealt = base_damage * (0.85 + 0.80 * pressure)
+        elif idx == 1:  # Gideon: 선호 거리 안이면 안정적인 원거리 압박.
+            pref_min = c.player_preferred_min_ranges[idx]
+            pref_max = c.player_preferred_max_ranges[idx]
+            in_sweet_spot = pref_min <= dist <= pref_max
+            dealt = base_damage * (1.15 if in_sweet_spot else 0.85)
+        else:  # Kallari: 가까워졌을 때 폭발력이 있음.
+            pressure = 1.0 - min(1.0, dist / max(1.0, attack_range))
+            dealt = base_damage * (0.80 + 0.95 * pressure)
+
+        self.players_threat[idx] += c.threat_damage_gain * dealt
+        return float(dealt)
+
+    def _apply_role_pressure(self, idx: int) -> None:
+        c = self.cfg
+        dist = self._distance_to_player(idx)
+        if dist <= c.player_pressure_ranges[idx]:
+            self.players_threat[idx] += c.threat_near_gain
+
+        # Gideon은 긴 사거리 안에 있으면 지속 위협으로 본다.
+        if idx == 1 and dist <= c.player_attack_ranges[idx]:
+            self.players_threat[idx] += c.threat_near_gain * 0.55
+
+        # Kallari는 이동기가 준비되어 있으면 돌발 위협이 된다.
+        if idx == 2 and self._mobility_ready(idx):
+            self.players_threat[idx] += c.threat_near_gain * 0.35
 
     # ------------------------------------------------------------------
     # Reward / observations
@@ -453,37 +555,45 @@ class CoFBossEnv:
             ]
         )
 
-        # 2) Selected target summary: 7
+        # 2) Selected target summary: 10
+        target_role = self._role_flags(target)
         obs.extend(
             [
                 self._norm_delta(target_vec[0]),
                 self._norm_delta(target_vec[1]),
                 self._norm_dist(target_dist),
-                self.players_hp[target] / c.player_max_hp,
+                self.players_hp[target] / self._player_max_hp(target),
                 self.players_threat[target] / c.threat_max,
                 1.0 if self.players_alive[target] else 0.0,
-                self._line_of_sight_score(target_dist),
+                target_role[0],
+                target_role[1],
+                target_role[2],
+                1.0 if self._mobility_ready(target) else 0.0,
             ]
         )
 
-        # 3) Three players: 3 * 7 = 21
+        # 3) Three players: 3 * 11 = 33
         for i in range(c.num_players):
             vec = self.players_pos[i] - self.boss_pos
             dist = float(np.linalg.norm(vec))
+            role = self._role_flags(i)
             obs.extend(
                 [
                     self._norm_delta(vec[0]),
                     self._norm_delta(vec[1]),
                     self._norm_dist(dist),
-                    self.players_hp[i] / c.player_max_hp,
+                    self.players_hp[i] / self._player_max_hp(i),
                     self.players_threat[i] / c.threat_max,
                     1.0 if self.players_alive[i] else 0.0,
                     1.0 if i == target else 0.0,
+                    role[0],
+                    role[1],
+                    role[2],
+                    1.0 if self._mobility_ready(i) else 0.0,
                 ]
             )
 
         # 4) Three bells: 3 * 2 = 6
-        # 벨은 보스 기준 상대 위치만 준다. 벨 쿨타임은 Boss self features에 이미 포함됨.
         for i in range(c.num_bells):
             vec = self.bell_pos[i] - self.boss_pos
             obs.extend(
@@ -515,7 +625,11 @@ class CoFBossEnv:
             "boss_hp_norm": float(self.boss_hp / self.cfg.boss_max_hp),
             "players_hp": self.players_hp.astype(float).tolist(),
             "players_alive": self.players_alive.astype(bool).tolist(),
+            "player_names": list(self.cfg.player_names),
+            "player_roles": list(self.cfg.player_roles),
+            "player_mobility_cds": self.player_mobility_cds.astype(int).tolist(),
             "target_idx": int(self.target_idx),
+            "target_name": self.cfg.player_names[int(self.target_idx)],
             "phase2": bool(self._is_phase2()),
         }
 
@@ -526,15 +640,33 @@ class CoFBossEnv:
 
         scores = []
         for i in alive_indices:
-            dist = self._distance_to_player(int(i))
+            idx = int(i)
+            dist = self._distance_to_player(idx)
             dist_score = 1.0 - min(1.0, dist / max(1.0, self.cfg.map_radius * 2.0))
-            hp_score = 1.0 - (self.players_hp[i] / self.cfg.player_max_hp)
-            threat_score = self.players_threat[i] / max(1e-6, self.cfg.threat_max)
-            score = threat_score * 0.55 + dist_score * 0.30 + hp_score * 0.15
+            hp_score = 1.0 - (self.players_hp[idx] / self._player_max_hp(idx))
+            threat_score = self.players_threat[idx] / max(1e-6, self.cfg.threat_max)
+            role_score = self._role_target_score(idx, dist)
+            score = threat_score * 0.45 + dist_score * 0.20 + hp_score * 0.12 + role_score * 0.23
             scores.append(float(score))
 
         best_local = int(np.argmax(np.asarray(scores)))
         return int(alive_indices[best_local])
+
+    def _role_target_score(self, idx: int, dist: float) -> float:
+        c = self.cfg
+        score = c.player_role_threat_biases[idx]
+
+        if idx == 0 and dist <= c.player_pressure_ranges[idx]:  # Terra close pressure
+            score += 0.18
+        elif idx == 1 and dist <= c.player_attack_ranges[idx]:  # Gideon can shoot
+            score += 0.20
+        elif idx == 2:
+            if self._mobility_ready(idx):
+                score += 0.12
+            if dist <= c.player_attack_ranges[idx]:
+                score += 0.12
+
+        return float(np.clip(score, 0.0, 1.0))
 
     def _damage_player(self, idx: int, damage: float) -> float:
         if not self.players_alive[idx]:
@@ -556,6 +688,8 @@ class CoFBossEnv:
         for key in list(self.cooldowns.keys()):
             self.cooldowns[key] = max(0, int(self.cooldowns[key]) - 1)
 
+        self.player_mobility_cds = np.maximum(0, self.player_mobility_cds - 1).astype(np.int32)
+
     def _is_phase2(self) -> bool:
         return self.boss_hp <= self.cfg.boss_max_hp * self.cfg.phase2_threshold
 
@@ -565,6 +699,12 @@ class CoFBossEnv:
                 continue
             nearest = float(np.min(np.linalg.norm(self.bell_pos - self.players_pos[i], axis=1)))
             if nearest <= self.cfg.bell_range:
+                return True
+        return False
+
+    def _any_player_in_range(self, attack_range: float) -> bool:
+        for i in range(self.cfg.num_players):
+            if self.players_alive[i] and self._distance_to_player(i) <= attack_range:
                 return True
         return False
 
@@ -588,6 +728,20 @@ class CoFBossEnv:
         self.boss_pos += tangent * self.cfg.boss_strafe_speed * self.cfg.dt
         self._clamp_boss_to_map()
 
+    def _move_player_toward_boss(self, idx: int, distance: float) -> None:
+        direction = self._safe_normalize(self.boss_pos - self.players_pos[idx])
+        self.players_pos[idx] += direction * float(distance) * self.cfg.dt
+
+    def _move_player_away_from_boss(self, idx: int, distance: float) -> None:
+        direction = self._safe_normalize(self.players_pos[idx] - self.boss_pos)
+        self.players_pos[idx] += direction * float(distance) * self.cfg.dt
+
+    def _orbit_boss(self, idx: int, distance: float, side: float) -> None:
+        to_boss = self.boss_pos - self.players_pos[idx]
+        direction = self._safe_normalize(to_boss)
+        tangent = np.array([-direction[1], direction[0]], dtype=np.float32) * float(side)
+        self.players_pos[idx] += tangent * float(distance) * self.cfg.dt
+
     def _sample_point_in_circle(self, radius: float) -> np.ndarray:
         r = radius * math.sqrt(float(self.rng.random()))
         theta = float(self.rng.random()) * math.tau
@@ -604,6 +758,24 @@ class CoFBossEnv:
 
     def _clamp_threat(self) -> None:
         self.players_threat = np.clip(self.players_threat, 0.0, self.cfg.threat_max).astype(np.float32)
+
+    def _player_max_hp(self, idx: int) -> float:
+        return float(self.cfg.player_max_hps[idx])
+
+    def _player_dodge_chance(self, idx: int) -> float:
+        return float(self.cfg.player_dodge_chances[idx])
+
+    def _mobility_ready(self, idx: int) -> bool:
+        return int(self.player_mobility_cds[idx]) <= 0
+
+    def _role_flags(self, idx: int) -> Tuple[float, float, float]:
+        if idx == 0:  # Terra
+            return 1.0, 0.0, 0.0
+        if idx == 1:  # Gideon
+            return 0.0, 1.0, 0.0
+        if idx == 2:  # Kallari
+            return 0.0, 0.0, 1.0
+        return 0.0, 0.0, 0.0
 
     @staticmethod
     def _safe_normalize(vec: np.ndarray) -> np.ndarray:
@@ -623,7 +795,3 @@ class CoFBossEnv:
 
     def _norm_cd(self, key: str, max_cd: int) -> float:
         return float(self.cooldowns.get(key, 0)) / max(1.0, float(max_cd))
-
-    def _line_of_sight_score(self, dist: float) -> float:
-        # 아직 구조물/장애물 시뮬레이션은 없으므로 거리 기반 관측 신뢰도로 둔다.
-        return 1.0 - min(1.0, float(dist) / max(1.0, self.cfg.map_radius * 2.0))

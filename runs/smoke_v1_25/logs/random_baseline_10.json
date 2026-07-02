@@ -1,0 +1,196 @@
+{
+  "random": {
+    "summary": {
+      "policy": "random",
+      "episodes": 10,
+      "reward_mean": -22.85706145538552,
+      "reward_std": 31.019840828923236,
+      "steps_mean": 105.1,
+      "boss_hp_mean": 44.889970414554796,
+      "win_rate": 0.3,
+      "boss_death_rate": 0.7,
+      "total_actions": 1051,
+      "invalid_selected_count": 0
+    },
+    "action_usage": [
+      {
+        "action_id": 0,
+        "action_name": "Idle",
+        "count": 133,
+        "ratio": 0.12654614652711704
+      },
+      {
+        "action_id": 1,
+        "action_name": "MoveTowardTarget",
+        "count": 130,
+        "ratio": 0.12369172216936251
+      },
+      {
+        "action_id": 2,
+        "action_name": "MoveAwayFromTarget",
+        "count": 147,
+        "ratio": 0.13986679352997144
+      },
+      {
+        "action_id": 3,
+        "action_name": "StrafeLeft",
+        "count": 134,
+        "ratio": 0.12749762131303521
+      },
+      {
+        "action_id": 4,
+        "action_name": "StrafeRight",
+        "count": 151,
+        "ratio": 0.14367269267364416
+      },
+      {
+        "action_id": 5,
+        "action_name": "BasicArrow",
+        "count": 88,
+        "ratio": 0.08372978116079924
+      },
+      {
+        "action_id": 6,
+        "action_name": "PiercingShot",
+        "count": 87,
+        "ratio": 0.08277830637488107
+      },
+      {
+        "action_id": 7,
+        "action_name": "Q_AreaAttack",
+        "count": 35,
+        "ratio": 0.03330161750713606
+      },
+      {
+        "action_id": 8,
+        "action_name": "BackStep",
+        "count": 90,
+        "ratio": 0.08563273073263558
+      },
+      {
+        "action_id": 9,
+        "action_name": "BellRing",
+        "count": 37,
+        "ratio": 0.035204567078972404
+      },
+      {
+        "action_id": 10,
+        "action_name": "Phase2Combo",
+        "count": 19,
+        "ratio": 0.01807802093244529
+      }
+    ],
+    "target_usage": [
+      {
+        "player_id": 0,
+        "player_name": "Terra",
+        "count": 329,
+        "ratio": 0.31303520456707895
+      },
+      {
+        "player_id": 1,
+        "player_name": "Gideon",
+        "count": 455,
+        "ratio": 0.4329210275927688
+      },
+      {
+        "player_id": 2,
+        "player_name": "Kallari",
+        "count": 267,
+        "ratio": 0.25404376784015226
+      }
+    ],
+    "episodes": [
+      {
+        "episode": 1,
+        "reward": -41.562724731445314,
+        "steps": 92,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 2,
+        "reward": -48.62694665527344,
+        "steps": 84,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 3,
+        "reward": -36.26407537841797,
+        "steps": 91,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 4,
+        "reward": 22.252506593348713,
+        "steps": 94,
+        "boss_hp": 103.95466533361294,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 5,
+        "reward": -38.81899999999999,
+        "steps": 160,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 6,
+        "reward": 24.236983744907167,
+        "steps": 120,
+        "boss_hp": 186.94515899831202,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 7,
+        "reward": -48.876500244140615,
+        "steps": 89,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 8,
+        "reward": -50.657703186035164,
+        "steps": 78,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 9,
+        "reward": 25.22499338974926,
+        "steps": 108,
+        "boss_hp": 157.999879813623,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 10,
+        "reward": -35.478148086547826,
+        "steps": 135,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      }
+    ]
+  }
+}

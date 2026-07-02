@@ -1,0 +1,169 @@
+{
+  "obs_dim": 59,
+  "action_dim": 11,
+  "num_players": 3,
+  "num_bells": 3,
+  "action_names": [
+    "Idle",
+    "MoveTowardTarget",
+    "MoveAwayFromTarget",
+    "StrafeLeft",
+    "StrafeRight",
+    "BasicArrow",
+    "PiercingShot",
+    "Q_AreaAttack",
+    "BackStep",
+    "BellRing",
+    "Phase2Combo"
+  ],
+  "player_names": [
+    "Terra",
+    "Gideon",
+    "Kallari"
+  ],
+  "player_roles": [
+    "tank_melee",
+    "ranged_aoe",
+    "assassin_mobility"
+  ],
+  "player_max_hps": [
+    420.0,
+    320.0,
+    300.0
+  ],
+  "map_radius": 2200.0,
+  "boss_spawn_radius": 150.0,
+  "player_spawn_min_radius": 850.0,
+  "player_spawn_max_radius": 1700.0,
+  "bell_radius": 1050.0,
+  "max_steps": 520,
+  "dt": 1.0,
+  "boss_max_hp": 1000.0,
+  "boss_move_speed": 95.0,
+  "boss_strafe_speed": 85.0,
+  "boss_backstep_distance": 210.0,
+  "player_move_speeds": [
+    68.0,
+    58.0,
+    84.0
+  ],
+  "player_dodge_speed": 220.0,
+  "player_dodge_chances": [
+    0.08,
+    0.14,
+    0.24
+  ],
+  "player_dodge_chance": 0.12,
+  "player_preferred_min_ranges": [
+    180.0,
+    900.0,
+    480.0
+  ],
+  "player_preferred_max_ranges": [
+    430.0,
+    1400.0,
+    900.0
+  ],
+  "min_distance_to_player": 130.0,
+  "player_attack_ranges": [
+    380.0,
+    1400.0,
+    780.0
+  ],
+  "player_attack_damages": [
+    8.8,
+    7.4,
+    9.6
+  ],
+  "player_attack_chances": [
+    0.62,
+    0.72,
+    0.56
+  ],
+  "player_pressure_ranges": [
+    520.0,
+    1450.0,
+    850.0
+  ],
+  "player_attack_range": 760.0,
+  "player_attack_damage": 6.5,
+  "player_attack_chance": 0.58,
+  "player_pressure_range": 950.0,
+  "player_move_speed": 65.0,
+  "player_mobility_cooldowns": [
+    5,
+    7,
+    6
+  ],
+  "player_mobility_distances": [
+    260.0,
+    420.0,
+    360.0
+  ],
+  "player_mobility_chances": [
+    0.32,
+    0.55,
+    0.38
+  ],
+  "player_role_threat_biases": [
+    0.16,
+    0.22,
+    0.2
+  ],
+  "basic_damage": 26.0,
+  "basic_range": 1300.0,
+  "basic_cooldown": 2,
+  "piercing_damage": 44.0,
+  "piercing_range": 1650.0,
+  "piercing_cooldown": 5,
+  "area_damage": 34.0,
+  "area_range": 520.0,
+  "area_cooldown": 7,
+  "bell_damage": 38.0,
+  "bell_range": 620.0,
+  "bell_cooldown": 9,
+  "phase2_combo_damage": 70.0,
+  "phase2_combo_range": 780.0,
+  "phase2_combo_cooldown": 11,
+  "base_hit_prob": 0.76,
+  "piercing_hit_bonus": 0.12,
+  "area_hit_bonus": 0.08,
+  "min_hit_prob": 0.08,
+  "max_hit_prob": 0.95,
+  "phase2_threshold": 0.5,
+  "threat_decay": 0.94,
+  "threat_damage_gain": 0.02,
+  "threat_near_gain": 0.035,
+  "threat_target_bonus": 0.18,
+  "threat_max": 5.0,
+  "reward_damage_to_player": 0.028,
+  "reward_player_kill": 7.0,
+  "reward_all_players_dead": 18.0,
+  "reward_damage_to_boss": -0.055,
+  "reward_boss_dead": -25.0,
+  "reward_invalid_action": -1.0,
+  "reward_step": -0.01,
+  "reward_good_distance": 0.015,
+  "reward_phase2_action": 0.1,
+  "reward_bell_hit": 0.45,
+  "gamma": 0.99,
+  "lr": 0.0001,
+  "batch_size": 8,
+  "seq_len": 8,
+  "replay_capacity": 5000,
+  "min_replay_episodes": 20,
+  "train_steps_per_env_step": 0,
+  "train_updates_per_episode": 1,
+  "target_update_interval": 250,
+  "grad_clip_norm": 1.0,
+  "epsilon_start": 1.0,
+  "epsilon_end": 0.08,
+  "epsilon_decay_episodes": 2200,
+  "hidden_dim": 128,
+  "rnn_layers": 1,
+  "bell_angles_deg": [
+    90.0,
+    210.0,
+    330.0
+  ]
+}

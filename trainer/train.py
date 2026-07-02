@@ -73,18 +73,21 @@ def select_action(
     if len(valid_indices) == 0:
         return 0, hidden
 
-    if random.random() < epsilon:
-        return int(random.choice(valid_indices.tolist())), hidden
-
+    # DRQN에서는 랜덤 행동을 고르는 epsilon 단계에서도 observation을 GRU에 통과시켜
+    # hidden state를 갱신하는 편이 더 자연스럽다.
+    # v0 방식은 epsilon 행동일 때 hidden을 갱신하지 않아 rollout 기억이 끊길 수 있었다.
     model.eval()
     with torch.no_grad():
         obs_t = torch.as_tensor(obs, dtype=torch.float32, device=device).view(1, 1, -1)
         q, next_hidden = model(obs_t, hidden)
         q = q[0, 0]
 
-        mask_t = torch.as_tensor(valid_mask, dtype=torch.bool, device=device)
-        q = q.masked_fill(~mask_t, -1.0e9)
-        action = int(torch.argmax(q).item())
+        if random.random() < epsilon:
+            action = int(random.choice(valid_indices.tolist()))
+        else:
+            mask_t = torch.as_tensor(valid_mask, dtype=torch.bool, device=device)
+            q = q.masked_fill(~mask_t, -1.0e9)
+            action = int(torch.argmax(q).item())
 
     return action, next_hidden.detach()
 

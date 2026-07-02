@@ -1,0 +1,3 @@
+{"episode": 100, "eval_reward_mean": 40.87259515987555, "eval_reward_std": 8.058985906485896, "eval_win_rate": 1.0, "eval_boss_death_rate": 0.0, "eval_steps_mean": 87.2}
+{"episode": 200, "eval_reward_mean": 46.14731243800456, "eval_reward_std": 2.8939846623339642, "eval_win_rate": 1.0, "eval_boss_death_rate": 0.0, "eval_steps_mean": 103.8}
+{"episode": 300, "eval_reward_mean": 47.591640746255855, "eval_reward_std": 8.366613179366365, "eval_win_rate": 1.0, "eval_boss_death_rate": 0.0, "eval_steps_mean": 61.8}

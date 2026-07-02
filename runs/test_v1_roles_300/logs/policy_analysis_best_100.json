@@ -1,0 +1,2010 @@
+{
+  "model": {
+    "summary": {
+      "policy": "model",
+      "episodes": 100,
+      "reward_mean": 46.323818404142486,
+      "reward_std": 9.294085516903044,
+      "steps_mean": 69.57,
+      "boss_hp_mean": 557.7348800753182,
+      "win_rate": 1.0,
+      "boss_death_rate": 0.0,
+      "total_actions": 6957,
+      "invalid_selected_count": 0
+    },
+    "action_usage": [
+      {
+        "action_id": 0,
+        "action_name": "Idle",
+        "count": 3248,
+        "ratio": 0.46686790283168034
+      },
+      {
+        "action_id": 1,
+        "action_name": "MoveTowardTarget",
+        "count": 0,
+        "ratio": 0.0
+      },
+      {
+        "action_id": 2,
+        "action_name": "MoveAwayFromTarget",
+        "count": 0,
+        "ratio": 0.0
+      },
+      {
+        "action_id": 3,
+        "action_name": "StrafeLeft",
+        "count": 0,
+        "ratio": 0.0
+      },
+      {
+        "action_id": 4,
+        "action_name": "StrafeRight",
+        "count": 0,
+        "ratio": 0.0
+      },
+      {
+        "action_id": 5,
+        "action_name": "BasicArrow",
+        "count": 1516,
+        "ratio": 0.21791001868621532
+      },
+      {
+        "action_id": 6,
+        "action_name": "PiercingShot",
+        "count": 1199,
+        "ratio": 0.17234440132240908
+      },
+      {
+        "action_id": 7,
+        "action_name": "Q_AreaAttack",
+        "count": 471,
+        "ratio": 0.06770159551530833
+      },
+      {
+        "action_id": 8,
+        "action_name": "BackStep",
+        "count": 5,
+        "ratio": 0.0007187005893344833
+      },
+      {
+        "action_id": 9,
+        "action_name": "BellRing",
+        "count": 485,
+        "ratio": 0.06971395716544487
+      },
+      {
+        "action_id": 10,
+        "action_name": "Phase2Combo",
+        "count": 33,
+        "ratio": 0.004743423889607589
+      }
+    ],
+    "target_usage": [
+      {
+        "player_id": 0,
+        "player_name": "Terra",
+        "count": 1796,
+        "ratio": 0.2581572516889464
+      },
+      {
+        "player_id": 1,
+        "player_name": "Gideon",
+        "count": 3096,
+        "ratio": 0.445019404915912
+      },
+      {
+        "player_id": 2,
+        "player_name": "Kallari",
+        "count": 2065,
+        "ratio": 0.2968233433951416
+      }
+    ],
+    "episodes": [
+      {
+        "episode": 1,
+        "reward": 51.34580000000001,
+        "steps": 62,
+        "boss_hp": 625.5600000000004,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 2,
+        "reward": 26.73071896988473,
+        "steps": 104,
+        "boss_hp": 195.4676176342681,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 3,
+        "reward": 35.04568042435003,
+        "steps": 75,
+        "boss_hp": 357.4669168063641,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 4,
+        "reward": 43.8621442939295,
+        "steps": 46,
+        "boss_hp": 510.03898716235466,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 5,
+        "reward": 53.60910000000001,
+        "steps": 55,
+        "boss_hp": 676.6200000000003,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 6,
+        "reward": 44.72520143532944,
+        "steps": 81,
+        "boss_hp": 502.3672988241717,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 7,
+        "reward": 37.23125056643591,
+        "steps": 68,
+        "boss_hp": 416.0227375715618,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 8,
+        "reward": 37.89329832056951,
+        "steps": 64,
+        "boss_hp": 404.42360582853644,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 9,
+        "reward": 47.866667807973016,
+        "steps": 61,
+        "boss_hp": 564.3030510540549,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 10,
+        "reward": 49.899001589167675,
+        "steps": 54,
+        "boss_hp": 613.6182107121397,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 11,
+        "reward": 51.54970000000001,
+        "steps": 68,
+        "boss_hp": 608.5400000000004,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 12,
+        "reward": 45.55227946645883,
+        "steps": 57,
+        "boss_hp": 538.6778084810697,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 13,
+        "reward": 35.63980210056815,
+        "steps": 69,
+        "boss_hp": 379.6327654648752,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 14,
+        "reward": 44.80967810828577,
+        "steps": 93,
+        "boss_hp": 531.9941474233779,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 15,
+        "reward": 54.17845829962479,
+        "steps": 62,
+        "boss_hp": 663.9719690840874,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 16,
+        "reward": 54.676654745322764,
+        "steps": 51,
+        "boss_hp": 682.4846317331413,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 17,
+        "reward": 40.67069552433896,
+        "steps": 71,
+        "boss_hp": 435.10355498798117,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 18,
+        "reward": 41.207089536053765,
+        "steps": 62,
+        "boss_hp": 490.1289006555227,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 19,
+        "reward": 50.374685288085935,
+        "steps": 92,
+        "boss_hp": 661.6306416015628,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 20,
+        "reward": 33.26031320249242,
+        "steps": 68,
+        "boss_hp": 316.09660368168045,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 21,
+        "reward": 47.60619747888728,
+        "steps": 81,
+        "boss_hp": 602.4763177979507,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 22,
+        "reward": 45.65335000000002,
+        "steps": 69,
+        "boss_hp": 548.9700000000005,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 23,
+        "reward": 37.67879305291427,
+        "steps": 68,
+        "boss_hp": 396.15987368935055,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 24,
+        "reward": 50.32494999999997,
+        "steps": 102,
+        "boss_hp": 651.0900000000004,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 25,
+        "reward": 48.29425161081416,
+        "steps": 67,
+        "boss_hp": 581.077302014803,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 26,
+        "reward": 40.14807883731734,
+        "steps": 74,
+        "boss_hp": 471.69234249667863,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 27,
+        "reward": 51.980199999999996,
+        "steps": 70,
+        "boss_hp": 693.6400000000003,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 28,
+        "reward": 55.85638191971627,
+        "steps": 62,
+        "boss_hp": 748.7523985402962,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 29,
+        "reward": 22.420767854863854,
+        "steps": 82,
+        "boss_hp": 129.65032463388826,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 30,
+        "reward": 51.29175838096217,
+        "steps": 61,
+        "boss_hp": 690.9410614720397,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 31,
+        "reward": 55.952149298753,
+        "steps": 51,
+        "boss_hp": 694.7663508864183,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 32,
+        "reward": 36.931393116776334,
+        "steps": 78,
+        "boss_hp": 384.11623848684246,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 33,
+        "reward": 48.169204069073,
+        "steps": 72,
+        "boss_hp": 608.6218921649639,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 34,
+        "reward": 44.562250000000006,
+        "steps": 80,
+        "boss_hp": 531.9500000000005,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 35,
+        "reward": 61.9947145759663,
+        "steps": 63,
+        "boss_hp": 830.8129922902963,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 36,
+        "reward": 37.38957959669352,
+        "steps": 45,
+        "boss_hp": 376.71962903079134,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 37,
+        "reward": 39.3991007116057,
+        "steps": 74,
+        "boss_hp": 418.71092202919465,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 38,
+        "reward": 45.07722564096303,
+        "steps": 68,
+        "boss_hp": 547.3131934720554,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 39,
+        "reward": 39.82488519981971,
+        "steps": 73,
+        "boss_hp": 465.0888218149038,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 40,
+        "reward": 48.56775000000001,
+        "steps": 80,
+        "boss_hp": 617.0500000000004,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 41,
+        "reward": 46.21727890198991,
+        "steps": 59,
+        "boss_hp": 532.3141618543617,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 42,
+        "reward": 52.68640708110608,
+        "steps": 60,
+        "boss_hp": 628.8437651110199,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 43,
+        "reward": 45.165533475920036,
+        "steps": 56,
+        "boss_hp": 517.2824268349099,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 44,
+        "reward": 44.54360103104441,
+        "steps": 80,
+        "boss_hp": 510.6109278371712,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 45,
+        "reward": 42.883630861253025,
+        "steps": 62,
+        "boss_hp": 463.79328838641857,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 46,
+        "reward": 30.819113070597176,
+        "steps": 92,
+        "boss_hp": 276.34751037449416,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 47,
+        "reward": 39.49442647348259,
+        "steps": 72,
+        "boss_hp": 467.3532086087741,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 48,
+        "reward": 52.75096966721755,
+        "steps": 88,
+        "boss_hp": 713.381266676683,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 49,
+        "reward": 42.43633269556949,
+        "steps": 69,
+        "boss_hp": 481.02423082853625,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 50,
+        "reward": 18.444593375921205,
+        "steps": 98,
+        "boss_hp": 62.90169774402205,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 51,
+        "reward": 50.53424266241776,
+        "steps": 68,
+        "boss_hp": 605.8953211348686,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 52,
+        "reward": 54.35435,
+        "steps": 66,
+        "boss_hp": 719.1700000000003,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 53,
+        "reward": 52.25905441819408,
+        "steps": 62,
+        "boss_hp": 680.8918985126201,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 54,
+        "reward": 65.65840000000001,
+        "steps": 58,
+        "boss_hp": 897.8800000000001,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 55,
+        "reward": 36.3765820937777,
+        "steps": 62,
+        "boss_hp": 381.483310795958,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 56,
+        "reward": 63.62340000000003,
+        "steps": 68,
+        "boss_hp": 897.8800000000001,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 57,
+        "reward": 31.85408758882964,
+        "steps": 85,
+        "boss_hp": 284.89250161508454,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 58,
+        "reward": 43.16695051588795,
+        "steps": 91,
+        "boss_hp": 545.6718275615988,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 59,
+        "reward": 60.413054357524686,
+        "steps": 56,
+        "boss_hp": 808.6918974095396,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 60,
+        "reward": 64.19826271766077,
+        "steps": 45,
+        "boss_hp": 859.9684130483776,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 61,
+        "reward": 50.46460942570614,
+        "steps": 68,
+        "boss_hp": 661.9019895582934,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 62,
+        "reward": 43.79223968313118,
+        "steps": 75,
+        "boss_hp": 494.13163060238514,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 63,
+        "reward": 51.443413472213436,
+        "steps": 55,
+        "boss_hp": 640.7893358584263,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 64,
+        "reward": 44.72945000000003,
+        "steps": 99,
+        "boss_hp": 565.9900000000005,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 65,
+        "reward": 51.738445867262605,
+        "steps": 93,
+        "boss_hp": 666.153561222957,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 66,
+        "reward": 34.88158454756888,
+        "steps": 75,
+        "boss_hp": 346.0288099557979,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 67,
+        "reward": 38.38604901572782,
+        "steps": 80,
+        "boss_hp": 418.83725483141495,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 68,
+        "reward": 63.443400000000025,
+        "steps": 68,
+        "boss_hp": 897.8800000000001,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 69,
+        "reward": 47.935414220034964,
+        "steps": 68,
+        "boss_hp": 544.1893494551813,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 70,
+        "reward": 51.27299999999999,
+        "steps": 84,
+        "boss_hp": 659.6000000000004,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 71,
+        "reward": 55.42854985788446,
+        "steps": 68,
+        "boss_hp": 713.7009065069903,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 72,
+        "reward": 41.53218397679379,
+        "steps": 62,
+        "boss_hp": 493.5851632144326,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 73,
+        "reward": 43.51539500779867,
+        "steps": 66,
+        "boss_hp": 520.4617274145215,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 74,
+        "reward": 43.73484655594673,
+        "steps": 62,
+        "boss_hp": 496.54266465357716,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 75,
+        "reward": 57.562650000000005,
+        "steps": 56,
+        "boss_hp": 770.2300000000002,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 76,
+        "reward": 48.87219578894981,
+        "steps": 92,
+        "boss_hp": 632.6762870718152,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 77,
+        "reward": 45.41566273829904,
+        "steps": 66,
+        "boss_hp": 561.8302316054372,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 78,
+        "reward": 55.33714180047288,
+        "steps": 61,
+        "boss_hp": 675.311669099507,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 79,
+        "reward": 42.2231,
+        "steps": 85,
+        "boss_hp": 506.4200000000005,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 80,
+        "reward": 33.23790157803801,
+        "steps": 61,
+        "boss_hp": 319.9618468734184,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 81,
+        "reward": 37.02818925755551,
+        "steps": 76,
+        "boss_hp": 377.603441046464,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 82,
+        "reward": 51.075151391789355,
+        "steps": 67,
+        "boss_hp": 631.9118434870793,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 83,
+        "reward": 49.811650000000014,
+        "steps": 75,
+        "boss_hp": 600.0300000000004,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 84,
+        "reward": 37.18515981496712,
+        "steps": 92,
+        "boss_hp": 399.73017845394793,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 85,
+        "reward": 56.32092486122531,
+        "steps": 56,
+        "boss_hp": 712.1986338404604,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 86,
+        "reward": 66.56340000000002,
+        "steps": 56,
+        "boss_hp": 897.8800000000001,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 87,
+        "reward": 37.661119227823725,
+        "steps": 55,
+        "boss_hp": 412.38398596043135,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 88,
+        "reward": 54.986300000000014,
+        "steps": 64,
+        "boss_hp": 710.6600000000003,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 89,
+        "reward": 62.5823,
+        "steps": 80,
+        "boss_hp": 880.8600000000001,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 90,
+        "reward": 56.734030838687275,
+        "steps": 61,
+        "boss_hp": 717.6187425215871,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 91,
+        "reward": 46.84149253887471,
+        "steps": 59,
+        "boss_hp": 570.1180461613585,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 92,
+        "reward": 49.025521830679104,
+        "steps": 60,
+        "boss_hp": 610.0094878305292,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 93,
+        "reward": 50.89090338173314,
+        "steps": 61,
+        "boss_hp": 619.2891523951482,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 94,
+        "reward": 55.10588791804386,
+        "steps": 61,
+        "boss_hp": 723.7434166917067,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 95,
+        "reward": 47.56736591951069,
+        "steps": 56,
+        "boss_hp": 578.9521076274673,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 96,
+        "reward": 35.98612234812874,
+        "steps": 79,
+        "boss_hp": 387.74767905688617,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 97,
+        "reward": 34.80806280141981,
+        "steps": 73,
+        "boss_hp": 349.9647782076327,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 98,
+        "reward": 56.95978795255961,
+        "steps": 74,
+        "boss_hp": 756.2688718647205,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 99,
+        "reward": 42.78136453281172,
+        "steps": 66,
+        "boss_hp": 495.7520824147584,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 100,
+        "reward": 30.38840025021944,
+        "steps": 62,
+        "boss_hp": 254.516368185808,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      }
+    ]
+  },
+  "random": {
+    "summary": {
+      "policy": "random",
+      "episodes": 100,
+      "reward_mean": -25.991590991122962,
+      "reward_std": 29.381594004358746,
+      "steps_mean": 101.87,
+      "boss_hp_mean": 30.597452915750793,
+      "win_rate": 0.26,
+      "boss_death_rate": 0.74,
+      "total_actions": 10187,
+      "invalid_selected_count": 0
+    },
+    "action_usage": [
+      {
+        "action_id": 0,
+        "action_name": "Idle",
+        "count": 1296,
+        "ratio": 0.12722096790026505
+      },
+      {
+        "action_id": 1,
+        "action_name": "MoveTowardTarget",
+        "count": 1378,
+        "ratio": 0.13527044272111516
+      },
+      {
+        "action_id": 2,
+        "action_name": "MoveAwayFromTarget",
+        "count": 1383,
+        "ratio": 0.13576126435653282
+      },
+      {
+        "action_id": 3,
+        "action_name": "StrafeLeft",
+        "count": 1350,
+        "ratio": 0.13252184156277608
+      },
+      {
+        "action_id": 4,
+        "action_name": "StrafeRight",
+        "count": 1388,
+        "ratio": 0.13625208599195052
+      },
+      {
+        "action_id": 5,
+        "action_name": "BasicArrow",
+        "count": 798,
+        "ratio": 0.0783351330126632
+      },
+      {
+        "action_id": 6,
+        "action_name": "PiercingShot",
+        "count": 768,
+        "ratio": 0.07539020320015706
+      },
+      {
+        "action_id": 7,
+        "action_name": "Q_AreaAttack",
+        "count": 388,
+        "ratio": 0.038087758908412685
+      },
+      {
+        "action_id": 8,
+        "action_name": "BackStep",
+        "count": 814,
+        "ratio": 0.07990576224599981
+      },
+      {
+        "action_id": 9,
+        "action_name": "BellRing",
+        "count": 427,
+        "ratio": 0.041916167664670656
+      },
+      {
+        "action_id": 10,
+        "action_name": "Phase2Combo",
+        "count": 197,
+        "ratio": 0.019338372435456955
+      }
+    ],
+    "target_usage": [
+      {
+        "player_id": 0,
+        "player_name": "Terra",
+        "count": 3379,
+        "ratio": 0.3316972612152744
+      },
+      {
+        "player_id": 1,
+        "player_name": "Gideon",
+        "count": 3973,
+        "ratio": 0.39000687150289587
+      },
+      {
+        "player_id": 2,
+        "player_name": "Kallari",
+        "count": 2835,
+        "ratio": 0.27829586728182976
+      }
+    ],
+    "episodes": [
+      {
+        "episode": 1,
+        "reward": -33.65114672851562,
+        "steps": 124,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 2,
+        "reward": -40.014809448242175,
+        "steps": 86,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 3,
+        "reward": -41.26053790283203,
+        "steps": 86,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 4,
+        "reward": -37.0913286743164,
+        "steps": 118,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 5,
+        "reward": -37.390193298339845,
+        "steps": 92,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 6,
+        "reward": -38.25760089111327,
+        "steps": 122,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 7,
+        "reward": -39.90677917480468,
+        "steps": 92,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 8,
+        "reward": -56.89294567871093,
+        "steps": 70,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 9,
+        "reward": -50.027341857910145,
+        "steps": 114,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 10,
+        "reward": -38.98058654785156,
+        "steps": 107,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 11,
+        "reward": -37.392753784179675,
+        "steps": 114,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 12,
+        "reward": 17.05878855752431,
+        "steps": 124,
+        "boss_hp": 14.977973773169095,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 13,
+        "reward": 23.39090886521067,
+        "steps": 92,
+        "boss_hp": 140.65288845837577,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 14,
+        "reward": -48.12821228027343,
+        "steps": 100,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 15,
+        "reward": -48.59162648010255,
+        "steps": 81,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 16,
+        "reward": -35.3763932495117,
+        "steps": 135,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 17,
+        "reward": -43.298,
+        "steps": 96,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 18,
+        "reward": 28.362760920914262,
+        "steps": 102,
+        "boss_hp": 225.2320167438957,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 19,
+        "reward": 19.61723876512292,
+        "steps": 124,
+        "boss_hp": 59.404341184052946,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 20,
+        "reward": -40.72364526367186,
+        "steps": 129,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 21,
+        "reward": -45.3596744384766,
+        "steps": 115,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 22,
+        "reward": -39.06354455566405,
+        "steps": 115,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 23,
+        "reward": -35.25282882690429,
+        "steps": 104,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 24,
+        "reward": 26.20263241266784,
+        "steps": 117,
+        "boss_hp": 194.1387711394153,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 25,
+        "reward": -45.50434912109374,
+        "steps": 85,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 26,
+        "reward": -34.76118550109863,
+        "steps": 94,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 27,
+        "reward": -54.641000000000005,
+        "steps": 86,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 28,
+        "reward": -55.23516764831544,
+        "steps": 83,
+        "boss_hp": 0.0,
+        "players_alive": 3,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 29,
+        "reward": -38.686128356933594,
+        "steps": 109,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 30,
+        "reward": -48.01013018798829,
+        "steps": 83,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 31,
+        "reward": 28.54341890767334,
+        "steps": 101,
+        "boss_hp": 253.78943468496976,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 32,
+        "reward": -37.380044067382805,
+        "steps": 112,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 33,
+        "reward": -46.22056188964845,
+        "steps": 97,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 34,
+        "reward": -50.635226928710935,
+        "steps": 87,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 35,
+        "reward": -36.037178833007815,
+        "steps": 106,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 36,
+        "reward": -49.43093334960937,
+        "steps": 80,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 37,
+        "reward": 15.843722237020058,
+        "steps": 140,
+        "boss_hp": 4.97676794581918,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 38,
+        "reward": -56.81502307128907,
+        "steps": 84,
+        "boss_hp": 0.0,
+        "players_alive": 3,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 39,
+        "reward": 22.250718006848814,
+        "steps": 127,
+        "boss_hp": 103.3766910336147,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 40,
+        "reward": -52.824611511230486,
+        "steps": 89,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 41,
+        "reward": -40.50677050781249,
+        "steps": 105,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 42,
+        "reward": -39.52376519775389,
+        "steps": 116,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 43,
+        "reward": -35.09651977539062,
+        "steps": 82,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 44,
+        "reward": 18.895076173332924,
+        "steps": 118,
+        "boss_hp": 53.27411224241689,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 45,
+        "reward": -36.28267388916015,
+        "steps": 104,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 46,
+        "reward": -35.5298939819336,
+        "steps": 121,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 47,
+        "reward": 19.051597756575003,
+        "steps": 80,
+        "boss_hp": 43.75632284681824,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 48,
+        "reward": -47.995504730224596,
+        "steps": 80,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 49,
+        "reward": -39.52752343750001,
+        "steps": 107,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 50,
+        "reward": -57.765162475585946,
+        "steps": 71,
+        "boss_hp": 0.0,
+        "players_alive": 3,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 51,
+        "reward": 24.75883953534206,
+        "steps": 133,
+        "boss_hp": 166.52435518803736,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 52,
+        "reward": -37.18361047363281,
+        "steps": 93,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 53,
+        "reward": 17.65945168449126,
+        "steps": 151,
+        "boss_hp": 52.08093971802293,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 54,
+        "reward": -47.01260217285157,
+        "steps": 93,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 55,
+        "reward": 18.453454911022124,
+        "steps": 134,
+        "boss_hp": 37.24463474585683,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 56,
+        "reward": 37.44083562775277,
+        "steps": 97,
+        "boss_hp": 383.01519323186824,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 57,
+        "reward": 26.09049333256897,
+        "steps": 117,
+        "boss_hp": 165.00896968307228,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 58,
+        "reward": -49.072817443847654,
+        "steps": 84,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 59,
+        "reward": 16.971926041279545,
+        "steps": 107,
+        "boss_hp": 42.48956438690065,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 60,
+        "reward": 16.248767029727844,
+        "steps": 91,
+        "boss_hp": 12.34121872232422,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 61,
+        "reward": -46.8858743286133,
+        "steps": 88,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 62,
+        "reward": -40.11809906005858,
+        "steps": 86,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 63,
+        "reward": 17.77000778160191,
+        "steps": 109,
+        "boss_hp": 42.636505120034656,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 64,
+        "reward": -38.67099999999999,
+        "steps": 117,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 65,
+        "reward": -36.730653045654286,
+        "steps": 118,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 66,
+        "reward": -55.04035986328125,
+        "steps": 68,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 67,
+        "reward": -47.51245852661135,
+        "steps": 93,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 68,
+        "reward": 23.936228633113966,
+        "steps": 95,
+        "boss_hp": 171.65870242025406,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 69,
+        "reward": -41.62670355224609,
+        "steps": 82,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 70,
+        "reward": -41.063363037109404,
+        "steps": 98,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 71,
+        "reward": 30.699873615366823,
+        "steps": 97,
+        "boss_hp": 281.72497482485136,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 72,
+        "reward": -45.41849761962891,
+        "steps": 82,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 73,
+        "reward": -34.37264294433594,
+        "steps": 120,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 74,
+        "reward": -40.318,
+        "steps": 89,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 75,
+        "reward": 21.30112109405644,
+        "steps": 120,
+        "boss_hp": 110.92947443738986,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 76,
+        "reward": -36.679236083984364,
+        "steps": 104,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 77,
+        "reward": -52.04626947021484,
+        "steps": 68,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 78,
+        "reward": -34.99563818359376,
+        "steps": 109,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 79,
+        "reward": -48.114919921875,
+        "steps": 109,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 80,
+        "reward": -50.46089013671873,
+        "steps": 86,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 81,
+        "reward": -36.740412841796875,
+        "steps": 93,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 82,
+        "reward": 25.72918709887797,
+        "steps": 126,
+        "boss_hp": 170.98521997959932,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 83,
+        "reward": 19.347949839578884,
+        "steps": 127,
+        "boss_hp": 54.14454253779763,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 84,
+        "reward": 26.539813758994676,
+        "steps": 113,
+        "boss_hp": 170.6329774362668,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 85,
+        "reward": 18.768395179319814,
+        "steps": 106,
+        "boss_hp": 22.516275987633,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 86,
+        "reward": -43.14972691345214,
+        "steps": 87,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 87,
+        "reward": -45.883666320800785,
+        "steps": 91,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 88,
+        "reward": -53.97466406250001,
+        "steps": 76,
+        "boss_hp": 0.0,
+        "players_alive": 3,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 89,
+        "reward": -36.25459320068359,
+        "steps": 114,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 90,
+        "reward": -36.157400634765615,
+        "steps": 120,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 91,
+        "reward": -51.532161621093756,
+        "steps": 85,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 92,
+        "reward": -35.66237579345702,
+        "steps": 108,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 93,
+        "reward": 22.10778327064424,
+        "steps": 126,
+        "boss_hp": 82.23242310262256,
+        "players_alive": 0,
+        "win": true,
+        "boss_dead": false
+      },
+      {
+        "episode": 94,
+        "reward": -36.38457904052734,
+        "steps": 94,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 95,
+        "reward": -40.41599999999998,
+        "steps": 120,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 96,
+        "reward": -48.720863006591784,
+        "steps": 81,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 97,
+        "reward": -46.997906524658205,
+        "steps": 77,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 98,
+        "reward": -40.038079772949224,
+        "steps": 89,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 99,
+        "reward": -34.835999999999984,
+        "steps": 113,
+        "boss_hp": 0.0,
+        "players_alive": 1,
+        "win": false,
+        "boss_dead": true
+      },
+      {
+        "episode": 100,
+        "reward": -47.058721008300786,
+        "steps": 97,
+        "boss_hp": 0.0,
+        "players_alive": 2,
+        "win": false,
+        "boss_dead": true
+      }
+    ]
+  }
+}
